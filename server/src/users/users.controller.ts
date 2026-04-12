@@ -11,6 +11,7 @@ import {
 import {
   ApiBadRequestResponse,
   ApiBody,
+  ApiConflictResponse,
   ApiCreatedResponse,
   ApiNotFoundResponse,
   ApiOkResponse,
@@ -21,6 +22,7 @@ import {
 
 import { CreateUserDto } from "./dto/create-user.dto.js";
 import { UpdateUserDto } from "./dto/update-user.dto.js";
+import { UserConflictResponseDto } from "./dto/user-conflict-response.dto.js";
 import {
   EmptySuccessResponseDto,
   UserItemResponseDto,
@@ -82,6 +84,10 @@ export class UsersController {
     description: "The request body failed validation.",
     type: ValidationErrorResponseDto,
   })
+  @ApiConflictResponse({
+    description: "The email address already exists.",
+    type: UserConflictResponseDto,
+  })
   @Post()
   createUser(@Body() createUserDto: CreateUserDto) {
     return this.usersService.createUser(createUserDto);
@@ -105,6 +111,10 @@ export class UsersController {
   @ApiBadRequestResponse({
     description: "The user ID or request body is invalid.",
     type: ValidationErrorResponseDto,
+  })
+  @ApiConflictResponse({
+    description: "The email address already exists.",
+    type: UserConflictResponseDto,
   })
   @ApiNotFoundResponse({
     description: "The user was not found.",

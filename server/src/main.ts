@@ -11,6 +11,7 @@ import { ResponseInterceptor } from "./common/interceptors/response.interceptor.
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+  app.enableShutdownHooks();
   const configService = app.get(ConfigService);
   const appName = configService.getOrThrow<string>("app.name");
   const host = configService.getOrThrow<string>("app.host");
